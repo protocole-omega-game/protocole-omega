@@ -4,239 +4,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROTOCOLE OMEGA</title>
-
+<title>PROTOCOLE OMEGA - MODE EXPERT</title>
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- padding:20px;
- display:flex;
- justify-content:center;
- align-items:center;
- background:#080e1b;
- color:#eaf2ff;
- font-family:Arial,sans-serif;
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;justify-content:center;align-items:center;
+ background:#070c18;color:#eaf2ff;font-family:Arial,sans-serif
 }
-
 main{
- width:100%;
- max-width:540px;
- background:#111d31;
- border:1px solid #28466a;
- border-radius:20px;
- padding:26px;
- box-shadow:0 15px 50px #0008;
+ width:100%;max-width:560px;background:#111d31;
+ border:1px solid #28466a;border-radius:20px;
+ padding:26px;box-shadow:0 15px 50px #0009
 }
-
-.tag{
- color:#55c7ff;
- letter-spacing:3px;
- font-size:11px;
-}
-
-h1{
- color:#55c7ff;
- font-size:29px;
- margin:15px 0;
-}
-
+.tag{color:#55c7ff;letter-spacing:3px;font-size:11px}
+h1{color:#55c7ff;font-size:29px;margin:15px 0}
 h2{font-size:21px}
-
-p{
- color:#c5d3e6;
- line-height:1.6;
-}
-
+p{color:#c5d3e6;line-height:1.7}
 .box{
- background:#0a1425;
- border:1px solid #29415e;
- border-radius:12px;
- padding:18px;
- margin:18px 0;
- line-height:1.7;
+ background:#091426;border:1px solid #29415e;
+ border-radius:12px;padding:19px;margin:18px 0;
+ line-height:1.8;white-space:pre-line
 }
-
 input{
- width:100%;
- padding:15px;
- border-radius:9px;
- border:1px solid #52718e;
- background:#07101e;
- color:white;
- font-size:17px;
- margin:12px 0;
+ width:100%;padding:15px;border-radius:9px;
+ border:1px solid #52718e;background:#07101e;
+ color:white;font-size:17px;margin:12px 0
 }
-
 button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:9px;
- background:#168bd0;
- color:white;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
- margin-top:8px;
+ width:100%;padding:15px;border:0;border-radius:9px;
+ background:#168bd0;color:white;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:8px
 }
-
-button:active{transform:scale(.98)}
-
 .fragment{
- color:#54e6a3;
- font-size:38px;
- font-weight:bold;
- text-align:center;
- margin:18px;
+ color:#54e6a3;font-size:40px;font-weight:bold;
+ text-align:center;margin:18px
 }
-
-.small{
- font-size:11px;
- color:#8da5c2;
-}
-
+.small{font-size:11px;color:#8da5c2}
 .team{
- padding:9px 13px;
- border-radius:8px;
- display:inline-block;
- font-weight:bold;
- margin:10px 0;
+ padding:9px 13px;border-radius:8px;
+ display:inline-block;font-weight:bold;margin:10px 0
 }
-
 .blue{background:#123d62;color:#65c5ff}
 .red{background:#57252c;color:#ff9b9b}
 .green{color:#54e6a3}
-
-#error{
- color:#ff7777;
- margin-top:15px;
- font-weight:bold;
-}
-
+#error{color:#ff7777;margin-top:15px;font-weight:bold}
+.tip{color:#91b9dc;font-size:13px;margin-top:12px}
 </style>
 </head>
-
 <body>
 <main>
-
 <div class="tag">DOCUMENT CLASSIFIÉ // OMEGA</div>
-
 <h1>PROTOCOLE OMEGA</h1>
-
 <div id="team"></div>
 <div id="content"></div>
 <div id="result"></div>
-
-<p class="small">
-CENTRE DE CONTRÔLE // ACCÈS AGENT
-</p>
-
+<p class="small">CENTRE DE CONTRÔLE // NIVEAU DE SÉCURITÉ EXPERT</p>
 </main>
 
 <script>
-
 const missions={
-
 blue:{
 1:{
- title:"MISSION BLEUE 01 — DÉCRYPTAGE",
- intro:"Bienvenue agents bleus. Le système a brouillé les coordonnées du premier indice.",
- puzzle:"3 - 1 - 14 - 1 - 16 - 5",
- question:"Quel mot obtenez-vous ?",
- answer:"CANAPE",
- fragment:"4",
- clue:"Premier fragment récupéré ! Votre prochain indice se trouve sous un coussin du canapé. Cherchez votre QR code bleu !"
+title:"MISSION BLEUE 01 — SÉQUENCE",
+intro:"Agents bleus, le système a détecté une anomalie mathématique. Trouvez le nombre qui manque.",
+puzzle:"2 — 6 — 12 — 20 — 30 — ?",
+question:"Quel nombre complète logiquement cette suite ?",
+answer:"42",
+fragment:"4",
+clue:"Premier fragment récupéré ! Votre prochain QR code bleu se trouve sous un coussin du canapé.",
+tip:"Observez les écarts entre deux nombres successifs. Ils ne sont pas constants."
 },
-
 2:{
- title:"MISSION BLEUE 02 — ARCHIVES",
- intro:"Les archives ont été verrouillées. Vous devez retrouver leur gardien.",
- puzzle:"Je possède des pages. Je peux contenir des milliers de mots. Je raconte des histoires sans jamais parler.",
- question:"Qui suis-je ?",
- answer:"LIVRE",
- fragment:"8",
- clue:"Deuxième fragment récupéré ! Votre prochain QR code bleu se trouve dans un livre bleu."
+title:"MISSION BLEUE 02 — MESSAGE INTERCEPTÉ",
+intro:"Un message chiffré a été retrouvé dans les archives. Le code de chiffrement est incomplet.",
+puzzle:"OLYUH\n\nINDICE : chaque lettre du message a été avancée de 3 rangs dans l'alphabet. Pour retrouver le message original, reculez de 3 rangs.",
+question:"Quel objet est désigné par ce message ?",
+answer:"LIVRE",
+fragment:"8",
+clue:"Deuxième fragment récupéré ! Retrouvez le livre bleu placé sous un meuble de l'entrée, derrière un objet décoratif. Le prochain QR code se trouve à l'intérieur de ce livre.",
+tip:"A devient Z si vous devez revenir au début de l'alphabet."
 },
-
 3:{
- title:"MISSION BLEUE 03 — MIROIR",
- intro:"Dernière épreuve de votre parcours individuel.",
- puzzle:"Je te montre ton visage, mais je ne suis pas une photographie. Je reproduis chacun de tes mouvements.",
- question:"Qui suis-je ?",
- answer:"MIROIR",
- fragment:"2",
- clue:"Troisième fragment récupéré ! Vous avez terminé votre parcours individuel. Rendez-vous près du réfrigérateur pour la suite commune !"
+title:"MISSION BLEUE 03 — REFLET INVERSÉ",
+intro:"Le dernier verrou de votre parcours individuel repose sur une observation.",
+puzzle:"Je reproduis ce qui se trouve devant moi, mais j'inverse la gauche et la droite.\n\nJe peux montrer un visage sans conserver son image.\n\nJe ne suis ni un appareil photo, ni un écran.\n\nQui suis-je ?",
+question:"Quel objet cherchez-vous ?",
+answer:"MIROIR",
+fragment:"2",
+clue:"Troisième fragment récupéré ! Votre parcours individuel est terminé. Rendez-vous près du réfrigérateur pour la suite commune.",
+tip:"Pensez à un objet qui vous renvoie votre propre image."
 }
 },
-
 red:{
 1:{
- title:"MISSION ROUGE 01 — LE SIÈGE",
- intro:"Bienvenue agents rouges. Votre mission commence maintenant.",
- puzzle:"On peut s'asseoir sur moi. J'ai parfois quatre pieds, mais je ne marche jamais.",
- question:"Qui suis-je ?",
- answer:"CHAISE",
- fragment:"4",
- clue:"Premier fragment récupéré ! Votre prochain QR code rouge se trouve sous une chaise."
+title:"MISSION ROUGE 01 — DÉDUCTION",
+intro:"Agents rouges, vous avez intercepté un dossier incomplet. Déduisez l'objet recherché.",
+puzzle:"Trois objets sont alignés : une table, un tabouret et un objet mystère.\n\nL'objet mystère possède un dossier.\nIl possède quatre pieds.\nIl est fait pour accueillir une seule personne assise.\nIl peut être placé autour d'une table.\n\nQuel est cet objet ?",
+question:"Quel objet recherchez-vous ?",
+answer:"CHAISE",
+fragment:"4",
+clue:"Premier fragment récupéré ! Votre prochain QR code rouge est caché sous une chaise.",
+tip:"Distinguez le tabouret de l'objet qui possède un dossier."
 },
-
 2:{
- title:"MISSION ROUGE 02 — LES DENTS",
- intro:"Le système vous transmet un nouvel indice.",
- puzzle:"J'ai beaucoup de dents, mais je ne mords jamais. Je passe dans les cheveux pour les démêler.",
- question:"Qui suis-je ?",
- answer:"PEIGNE",
- fragment:"8",
- clue:"Deuxième fragment récupéré ! Votre prochain QR code rouge se trouve près d'un peigne."
+title:"MISSION ROUGE 02 — INTERCEPTION",
+intro:"Un message ennemi a été intercepté. Vous devez retrouver son sens.",
+puzzle:"RGKIPG\n\nINDICE : chaque lettre a été avancée de 2 rangs dans l'alphabet. Reculez de 2 rangs pour lire le message original.",
+question:"Quel objet est désigné ?",
+answer:"PEIGNE",
+fragment:"8",
+clue:"Deuxième fragment récupéré ! Votre prochain QR code rouge se trouve près d'un peigne.",
+tip:"Exemple : C devient A lorsque vous reculez de deux lettres."
 },
-
 3:{
- title:"MISSION ROUGE 03 — L'OBSERVATION",
- intro:"Voici votre dernière énigme individuelle.",
- puzzle:"Je laisse entrer la lumière. On peut me regarder pour voir dehors, mais je ne suis pas un écran.",
- question:"Qui suis-je ?",
- answer:"FENETRE",
- fragment:"2",
- clue:"Troisième fragment récupéré ! Vous avez terminé votre parcours individuel. Rendez-vous près du réfrigérateur pour la suite commune !"
+title:"MISSION ROUGE 03 — LE PASSAGE",
+intro:"Le système a verrouillé votre dernière épreuve individuelle.",
+puzzle:"Je suis une ouverture dans un mur.\n\nJe peux être transparente sans être un écran.\n\nJe laisse passer la lumière, mais je peux être fermée sans être une porte.\n\nOn peut regarder le monde à travers moi.\n\nQui suis-je ?",
+question:"Quel élément recherchez-vous ?",
+answer:"FENETRE",
+fragment:"2",
+clue:"Troisième fragment récupéré ! Votre parcours individuel est terminé. Rendez-vous près du réfrigérateur pour la suite commune.",
+tip:"Pensez à une ouverture qui permet de regarder dehors."
 }
 },
-
 common:{
 4:{
- title:"MISSION 04 — LE FROID",
- intro:"Le protocole commun est activé. Voici votre nouvelle épreuve.",
- puzzle:"Je garde les aliments au frais. On m'ouvre plusieurs fois par jour et je possède souvent une lumière à l'intérieur.",
- question:"Qui suis-je ?",
- answer:"REFRIGERATEUR",
- fragment:"6",
- clue:"Quatrième fragment récupéré ! Retrouvez le dernier QR code sur la table finale."
+title:"MISSION 04 — ZONE CRYOGÉNIQUE",
+intro:"Les deux équipes ont terminé leurs parcours individuels. Le protocole commun est maintenant activé.",
+puzzle:"Je fonctionne sans produire de glace à chaque instant.\n\nJe retire de la chaleur à mon intérieur pour conserver ce qu'on y place.\n\nJe possède généralement plusieurs étages et une porte isolante.\n\nUne lumière peut s'allumer quand on m'ouvre.\n\nQui suis-je ?",
+question:"Quel équipement recherchez-vous ?",
+answer:"REFRIGERATEUR",
+fragment:"6",
+clue:"Quatrième fragment récupéré : 6. Le code est presque complet ! Retrouvez le dernier QR code sur la table finale.",
+tip:"Ne confondez pas cet appareil avec un congélateur."
 },
 5:{
- title:"MISSION 05 — DÉSACTIVATION OMEGA",
- intro:"C'est votre dernière chance de désactiver le programme.",
- puzzle:"Vous avez récupéré quatre fragments. Assemblez-les dans l'ordre de vos missions.",
- question:"Entrez le code de désactivation à quatre chiffres :",
- answer:"4826",
- final:true
+title:"MISSION 05 — DÉSACTIVATION FINALE",
+intro:"Dernier verrou. Vous avez récupéré quatre fragments. Le système exige leur remise en ordre.",
+puzzle:"Le code est composé de quatre chiffres.\n\n- Le premier chiffre est le nombre de côtés d'un carré.\n- Le deuxième chiffre est le nombre de pattes d'une araignée.\n- Le troisième chiffre est le nombre de roues d'un vélo.\n- Le quatrième chiffre est le nombre de pattes d'un insecte.",
+question:"Quel est le code de désactivation ?",
+answer:"4826",
+final:true,
+tip:"Chaque indice correspond à un chiffre. Respectez l'ordre indiqué."
 }
 }
-
 };
 
 const params=new URLSearchParams(location.search);
 const stage=Number(params.get("stage")||1);
 const team=params.get("team");
-
 const content=document.getElementById("content");
-const result=document.getElementById("result");
 const teamDisplay=document.getElementById("team");
-
 let mission;
 
-if(stage>=1 && stage<=3){
+if(stage>=1&&stage<=3){
  if(team==="bleue"){
   mission=missions.blue[stage];
   teamDisplay.innerHTML='<span class="team blue">ÉQUIPE BLEUE</span>';
@@ -244,7 +166,7 @@ if(stage>=1 && stage<=3){
   mission=missions.red[stage];
   teamDisplay.innerHTML='<span class="team red">ÉQUIPE ROUGE</span>';
  }
-}else if(stage===4 || stage===5){
+}else if(stage===4||stage===5){
  mission=missions.common[stage];
  teamDisplay.innerHTML='<span class="team green">FINALE COMMUNE</span>';
 }
@@ -256,46 +178,48 @@ function normalize(value){
  .replace(/[^A-Z0-9]/g,"");
 }
 
-if(!mission){
- content.innerHTML=`
- <h2>ACCÈS REFUSÉ</h2>
- <p>Cette mission n'existe pas ou votre équipe n'est pas reconnue.</p>
- `;
-}else{
+function showMission(){
+ if(!mission){
+  content.innerHTML="<h2>ACCÈS REFUSÉ</h2><p>Cette mission n'existe pas ou votre équipe n'est pas reconnue.</p>";
+  return;
+ }
+
  content.innerHTML=`
  <h2>${mission.title}</h2>
  <p>${mission.intro}</p>
  <div class="box">${mission.puzzle}</div>
  <p><strong>${mission.question}</strong></p>
  <input id="answer" placeholder="Votre réponse..." autocomplete="off">
- <button onclick="checkAnswer()">VALIDER LA RÉPONSE</button>
+ <button id="validate">VALIDER LA RÉPONSE</button>
  <div id="error"></div>
+ <p class="tip">Besoin d'aide ? Demandez un indice au maître du jeu.</p>
  `;
+
+ document.getElementById("validate").addEventListener("click",checkAnswer);
+ document.getElementById("answer").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkAnswer();
+ });
 }
 
 function checkAnswer(){
-
  const field=document.getElementById("answer");
  const error=document.getElementById("error");
 
  if(normalize(field.value)!==normalize(mission.answer)){
-  error.textContent="⛔ ACCÈS REFUSÉ ! Réessayez, agents.";
+  error.textContent="⛔ ACCÈS REFUSÉ ! Analysez à nouveau les indices.";
   return;
  }
 
  if(mission.final){
-
   content.innerHTML=`
-  <h2 class="green">🟢 SYSTÈME DÉSACTIVÉ !</h2>
+  <h2 class="green">SYSTÈME DÉSACTIVÉ</h2>
   <div class="box">
   Félicitations, agents !<br><br>
-  Vous avez réussi à neutraliser le protocole OMEGA.<br><br>
-  Les archives sont sauvées et le trésor est accessible.
+  Vous avez neutralisé le protocole OMEGA.<br><br>
+  Les archives sont sauvées. Le trésor est désormais accessible.
   </div>
   <div class="fragment">MISSION RÉUSSIE</div>
   `;
-
-  result.innerHTML="";
   return;
  }
 
@@ -306,10 +230,9 @@ function checkAnswer(){
  <div class="box">${mission.clue}</div>
  <p class="small">Continuez votre mission en scannant le prochain QR code.</p>
  `;
-
- result.innerHTML="";
 }
 
+showMission();
 </script>
 </body>
 </html>
