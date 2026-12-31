@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEGA - Maître du jeu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:#edf4ff;font-family:Arial;padding:20px}
+main{max-width:850px;margin:auto}
+header{border-bottom:1px solid #34516e;padding-bottom:20px}
+h1{color:#55c7ff;font-size:32px}
+h2{color:#55c7ff}
+section{background:#132139;border:1px solid #2b4667;border-radius:14px;padding:20px;margin:18px 0}
+button{background:#168bd0;color:white;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px}
+.stop{background:#b53d4b}
+.reset{background:#56677e}
+#clock{font-size:55px;color:#ff7777;font-weight:bold;margin:20px 0}
+.hint{display:none;background:#0a1425;padding:14px;margin-top:12px;border-radius:8px}
+li{margin:12px 0;line-height:1.5}
+.secret{color:#5ce8a4;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>🔒 ESPACE ADMINISTRATEUR</div>
+<h1>PROTOCOLE OMEGA</h1>
+<p>Centre de contrôle du maître du jeu</p>
+</header>
+
+<section>
+<h2>⏱️ Chronomètre</h2>
+<div id="clock">30:00</div>
+<button onclick="start()">DÉMARRER</button>
+<button class="stop" onclick="pause()">PAUSE</button>
+<button class="reset" onclick="reset()">RÉINITIALISER</button>
+</section>
+
+<section>
+<h2>🎙️ Introduction à lire</h2>
+<p>
+Agents, un programme informatique secret nommé OMEGA vient d'être activé.
+Dans 30 minutes, il verrouillera définitivement les archives contenant
+un secret extrêmement précieux.
+<br><br>
+Votre mission consiste à retrouver les quatre fragments du code de
+désactivation. Vous devrez décrypter des messages, scanner des QR codes
+et fouiller les différentes pièces.
+<br><br>
+Vous avez 30 minutes. Le compte à rebours commence maintenant.
+</p>
+</section>
+
+<section>
+<h2>🗺️ Suivi des missions</h2>
+<ol>
+<li>Mission 1 : CANAPE — Fragment <span class="secret">4</span></li>
+<li>Mission 2 : LIVRE — Fragment <span class="secret">8</span></li>
+<li>Mission 3 : MIROIR — Fragment <span class="secret">2</span></li>
+<li>Mission 4 : HORLOGE — Fragment <span class="secret">6</span></li>
+<li>Mission 5 : Code final <span class="secret">4826</span></li>
+</ol>
+</section>
+
+<section>
+<h2>🆘 Indices de secours</h2>
+<p>Ouvre un indice seulement si les joueurs sont bloqués.</p>
+<button onclick="showHint(1)">Indice 1</button>
+<div class="hint" id="hint1">A vaut 1, B vaut 2. Transformez les nombres en lettres.</div>
+
+<button onclick="showHint(2)">Indice 2</button>
+<div class="hint" id="hint2">Cherchez un objet que l'on trouve dans une bibliothèque.</div>
+
+<button onclick="showHint(3)">Indice 3</button>
+<div class="hint" id="hint3">Cet objet se trouve souvent dans une salle de bain.</div>
+
+<button onclick="showHint(4)">Indice 4</button>
+<div class="hint" id="hint4">Regardez l'objet qui vous indique l'heure.</div>
+
+<button onclick="showHint(5)">Indice final</button>
+<div class="hint" id="hint5">Remettez les quatre fragments dans l'ordre de découverte.</div>
+</section>
+
+<section>
+<h2>🏆 Fin de partie</h2>
+<p>Code final : <span class="secret">4826</span></p>
+<p>SYSTÈME DÉSACTIVÉ ! Félicitations, agents ! Vous avez neutralisé le protocole OMEGA. Le trésor est désormais accessible.</p>
+</section>
+</main>
+
+<script>
+let remaining=1800;
+let interval=null;
+
+function display(){
+const m=Math.floor(remaining/60);
+const s=remaining%60;
+document.getElementById("clock").textContent=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function start(){
+if(interval!==null||remaining<=0)return;
+interval=setInterval(()=>{
+remaining--;
+display();
+if(remaining<=0){
+clearInterval(interval);
+interval=null;
+alert("TEMPS ÉCOULÉ ! PROTOCOLE OMEGA VERROUILLÉ !");
+}
+},1000);
+}
+
+function pause(){
+clearInterval(interval);
+interval=null;
+}
+
+function reset(){
+pause();
+remaining=1800;
+display();
+}
+
+function showHint(n){
+const el=document.getElementById("hint"+n);
+el.style.display=el.style.display==="block"?"none":"block";
+}
+
+display();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOCOLE OMEGA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:#eaf2ff;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+main{width:100%;max-width:520px;background:#111d31;border:1px solid #28466a;border-radius:20px;padding:26px;box-shadow:0 15px 50px #0008}
+.tag{color:#55c7ff;letter-spacing:3px;font-size:12px}
+h1{font-size:30px;color:#55c7ff;margin:15px 0}
+h2{font-size:22px}
+p{line-height:1.6;color:#c5d3e6}
+.box{background:#0a1425;padding:17px;border-radius:12px;border:1px solid #29415e;margin:18px 0}
+input{width:100%;padding:15px;border-radius:9px;border:1px solid #52718e;background:#07101e;color:white;font-size:17px;margin:12px 0}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:#168bd0;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+#result{margin-top:20px;line-height:1.6}
+.fragment{color:#54e6a3;font-size:30px;font-weight:bold;text-align:center;margin:15px}
+.small{font-size:12px;color:#8da5c2}
+</style>
+</head>
+<body>
+<main>
+<div class="tag">DOCUMENT CLASSIFIÉ // OMEGA</div>
+<h1>PROTOCOLE OMEGA</h1>
+<div id="content"></div>
+<div id="result"></div>
+<p class="small">CENTRE DE CONTRÔLE // ACCÈS AGENT</p>
+</main>
+<script>
+const missions={
+1:{title:"MISSION 01 — DÉCRYPTAGE",intro:"Le système a brouillé les coordonnées du premier indice.",puzzle:"3 - 1 - 14 - 1 - 16 - 5",question:"Quel mot obtenez-vous ?",answer:"CANAPE",fragment:"4",clue:"Votre prochain indice se trouve sous un coussin du canapé. Cherchez le QR code suivant !"},
+2:{title:"MISSION 02 — ARCHIVES",intro:"Un document confidentiel a été retrouvé.",puzzle:"Je possède des pages. Je peux contenir des milliers de mots. Je raconte des histoires sans parler. Qui suis-je ?",question:"Quel est cet objet ?",answer:"LIVRE",fragment:"8",clue:"Le prochain QR code se trouve à l'intérieur d'un livre."},
+3:{title:"MISSION 03 — MIROIR",intro:"Le système vous transmet une nouvelle énigme.",puzzle:"Je te montre ton visage, mais je ne suis pas une photographie. Je reproduis chacun de tes mouvements. Qui suis-je ?",question:"Quel objet recherchez-vous ?",answer:"MIROIR",fragment:"2",clue:"Le prochain QR code se cache derrière un miroir."},
+4:{title:"MISSION 04 — TEMPS",intro:"Le temps presse. Résolvez cette énigme.",puzzle:"J'ai des aiguilles, j'indique les heures, mais je ne sais pas coudre. Qui suis-je ?",question:"Quel est l'objet mystère ?",answer:"HORLOGE",fragment:"6",clue:"Retrouvez le dernier QR code près d'une horloge."},
+5:{title:"MISSION 05 — DÉSACTIVATION",intro:"Vous avez récupéré quatre fragments. Assemblez-les dans l'ordre.",puzzle:"Entrez le code de désactivation du protocole OMEGA.",question:"Code final à quatre chiffres :",answer:"4826",final:true}
+};
+const params=new URLSearchParams(location.search);
+const stage=Number(params.get("stage")||1);
+const mission=missions[stage];
+const content=document.getElementById("content");
+const result=document.getElementById("result");
+function normalize(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+if(!mission){content.innerHTML="<h2>ACCÈS REFUSÉ</h2>";}
+else{
+content.innerHTML=`<h2>${mission.title}</h2><p>${mission.intro}</p><div class="box">${mission.puzzle}</div><p><strong>${mission.question}</strong></p><input id="answer" placeholder="Votre réponse..." autocomplete="off"><button onclick="checkAnswer()">VALIDER LA RÉPONSE</button>`;
+}
+function checkAnswer(){
+const value=document.getElementById("answer").value;
+if(normalize(value)!==normalize(mission.answer)){result.innerHTML="<p style='color:#ff7373'>⛔ ACCÈS REFUSÉ. Réessayez, agents !</p>";return;}
+if(mission.final){
+content.innerHTML="<h2 style='color:#54e6a3'>🟢 SYSTÈME DÉSACTIVÉ</h2><div class='box'>Félicitations, agents ! Vous avez neutralisé le protocole OMEGA. Le trésor est désormais accessible.</div><div class='fragment'>MISSION RÉUSSIE</div>";
+result.innerHTML="";return;
+}
+content.innerHTML=`<h2 style="color:#54e6a3">✓ ACCÈS AUTORISÉ</h2><p>Fragment du code récupéré :</p><div class="fragment">${mission.fragment}</div><div class="box">${mission.clue}</div><p class="small">Continuez votre mission en scannant le prochain QR code.</p>`;
+result.innerHTML="";
+}
+</script>
+</body>
+</html>
