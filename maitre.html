@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -17,9 +16,11 @@ button{background:#168bd0;color:white;border:0;padding:13px 18px;border-radius:8
 .stop{background:#b53d4b}
 .reset{background:#56677e}
 #clock{font-size:55px;color:#ff7777;font-weight:bold;margin:20px 0}
-.hint{display:none;background:#0a1425;padding:14px;margin-top:12px;border-radius:8px}
+.hint{display:none;background:#0a1425;padding:14px;margin-top:12px;border-radius:8px;line-height:1.6}
 li{margin:12px 0;line-height:1.5}
 .secret{color:#5ce8a4;font-weight:bold}
+.blue{color:#65c5ff}
+.red{color:#ff9b9b}
 </style>
 </head>
 <body>
@@ -45,6 +46,9 @@ Agents, un programme informatique secret nommé OMEGA vient d'être activé.
 Dans 30 minutes, il verrouillera définitivement les archives contenant
 un secret extrêmement précieux.
 <br><br>
+Vous formez deux équipes : les bleus et les rouges. Chaque équipe suit
+son propre parcours, puis vous vous retrouverez pour la finale.
+<br><br>
 Votre mission consiste à retrouver les quatre fragments du code de
 désactivation. Vous devrez décrypter des messages, scanner des QR codes
 et fouiller les différentes pièces.
@@ -54,13 +58,28 @@ Vous avez 30 minutes. Le compte à rebours commence maintenant.
 </section>
 
 <section>
-<h2>🗺️ Suivi des missions</h2>
+<h2 class="blue">🔵 Parcours bleu</h2>
 <ol>
-<li>Mission 1 : CANAPE — Fragment <span class="secret">4</span></li>
-<li>Mission 2 : LIVRE — Fragment <span class="secret">8</span></li>
-<li>Mission 3 : MIROIR — Fragment <span class="secret">2</span></li>
-<li>Mission 4 : HORLOGE — Fragment <span class="secret">6</span></li>
-<li>Mission 5 : Code final <span class="secret">4826</span></li>
+<li>Réponse <span class="secret">42</span>, fragment <span class="secret">4</span>. QR suivant : dans le canapé.</li>
+<li>Réponse <span class="secret">LIVRE</span>, fragment <span class="secret">8</span>. QR suivant : meuble de l'entrée, dans l'objet décoratif.</li>
+<li>Réponse <span class="secret">MIROIR</span>, fragment <span class="secret">2</span>. Ensuite : près de la cuisine.</li>
+</ol>
+</section>
+
+<section>
+<h2 class="red">🔴 Parcours rouge</h2>
+<ol>
+<li>Réponse <span class="secret">CHAISE</span>, fragment <span class="secret">4</span>. QR suivant : à côté d'une chaise (table à manger).</li>
+<li>Réponse <span class="secret">PEIGNE</span>, fragment <span class="secret">8</span>. QR suivant : près d'un peigne (salle de bain du haut).</li>
+<li>Réponse <span class="secret">FENÊTRE</span>, fragment <span class="secret">2</span>. Ensuite : près de la cuisine.</li>
+</ol>
+</section>
+
+<section>
+<h2>🟢 Finale commune</h2>
+<ol start="4">
+<li>Réponse <span class="secret">RÉFRIGÉRATEUR</span> ou <span class="secret">FRIGO</span>, fragment <span class="secret">6</span>. QR suivant : à côté de l'ordinateur.</li>
+<li>Code final <span class="secret">4826</span></li>
 </ol>
 </section>
 
@@ -68,19 +87,19 @@ Vous avez 30 minutes. Le compte à rebours commence maintenant.
 <h2>🆘 Indices de secours</h2>
 <p>Ouvre un indice seulement si les joueurs sont bloqués.</p>
 <button onclick="showHint(1)">Indice 1</button>
-<div class="hint" id="hint1">A vaut 1, B vaut 2. Transformez les nombres en lettres.</div>
+<div class="hint" id="hint1"><span class="blue">Bleus :</span> observez les écarts entre deux nombres successifs.<br><span class="red">Rouges :</span> distinguez le tabouret de l'objet qui possède un dossier.</div>
 
 <button onclick="showHint(2)">Indice 2</button>
-<div class="hint" id="hint2">Cherchez un objet que l'on trouve dans une bibliothèque.</div>
+<div class="hint" id="hint2"><span class="blue">Bleus :</span> reculez chaque lettre de 3 rangs (O devient L).<br><span class="red">Rouges :</span> reculez chaque lettre de 2 rangs (R devient P).</div>
 
 <button onclick="showHint(3)">Indice 3</button>
-<div class="hint" id="hint3">Cet objet se trouve souvent dans une salle de bain.</div>
+<div class="hint" id="hint3"><span class="blue">Bleus :</span> pensez à un objet qui vous renvoie votre image.<br><span class="red">Rouges :</span> pensez à une ouverture qui permet de regarder dehors.</div>
 
 <button onclick="showHint(4)">Indice 4</button>
-<div class="hint" id="hint4">Regardez l'objet qui vous indique l'heure.</div>
+<div class="hint" id="hint4">C'est un appareil de la cuisine qui garde les aliments au frais.<br>Pour le message chiffré : 1 = A, 2 = B, 3 = C, etc.</div>
 
 <button onclick="showHint(5)">Indice final</button>
-<div class="hint" id="hint5">Remettez les quatre fragments dans l'ordre de découverte.</div>
+<div class="hint" id="hint5">Chaque phrase donne un chiffre. Gardez-les dans l'ordre.</div>
 </section>
 
 <section>
